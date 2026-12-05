@@ -1,86 +1,160 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graficación | ISC</title>
-    <link rel="stylesheet" href="CSS/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Taller virtual interactivo 3D de IoT, Robótica y Sistemas Embebidos." />
+  <title>Taller Virtual de IoT y Robótica 3D</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
+  <div id="app">
+    <canvas id="scene"></canvas>
 
-    <header>
-        <h1>Portafolio web de Prácticas - Graficación</h1>
-        <p><strong>Alumno:</strong> ALEXANDER NIC TUN | <strong>Matrícula:</strong> 251k0047</p>
-        <p>Ingeniería en Sistemas Computacionales - 3er Semestre</p>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ENTORNO VIRTUAL INTERACTIVO 3D</p>
+        <h1>Taller de IoT y Robótica</h1>
+      </div>
+
+      <div class="top-actions">
+        <button id="tourBtn" class="button button-primary">
+          Iniciar recorrido guiado
+        </button>
+        <button id="helpBtn" class="button">Ayuda</button>
+      </div>
     </header>
 
-    <main>
-        <section class="unidad-seccion">
-            <h2>Tema 1: Introducción a los ambientes de graficación</h2>
-            <div class="grid-actividades">
-                
-                <div class="tarjeta-actividad">
-                    <h3>AA 1.1 Lienzo y primitivas</h3>
-                    <p>Modelado geométrico estático de un logotipo institucional mediante primitivas bidimensionales aplicadas en p5.js.</p>
-                    <a href="https://editor.p5js.org/251k0047/full/Eo8qLkh0W" class="btn-enlace">Ver Proyecto 2D</a>
-                </div>
+    <aside class="station-nav" aria-label="Estaciones">
+      <p class="panel-label">ESTACIONES</p>
 
-                <div class="tarjeta-actividad">
-                    <h3>AA 1.2 Colores y estilos</h3>
-                    <p>Aplicación de los formatos para uso de colores en el lienzo.</p>
-                    <a href="https://editor.p5js.org/251k0047/full/hZf__2D77" class="btn-enlace">Ver Proyecto 2D</a>
-                </div>
+      <button class="station-button" data-station="0">
+        <span>01</span> Robótica
+      </button>
 
-                <div class="tarjeta-actividad">
-                    <h3>AA 1.3 Arte digital</h3>
-                    <p>Aplicación de los formatos para uso de colores en el lienzo.</p>
-                    <a href="https://editor.p5js.org/251k0047/full/P90n5qh5l" class="btn-enlace">Ver Proyecto 2D</a>
-                </div>
+      <button class="station-button" data-station="1">
+        <span>02</span> IoT y agricultura
+      </button>
 
+      <button class="station-button" data-station="2">
+        <span>03</span> Sistemas embebidos
+      </button>
+    </aside>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.4: evaluacion practica</h3>
-                    <p> Comparar el uso de P5.js frente a otras herramientas de desarrollo gráfico en entornos web (Processing, HTML Canvas tradicional, CSS, entre otras).</p>
-                    <a href="https://drive.google.com/drive/folders/1cojxbrbh-rqYg4arf0vgq0bnAxYuP59_?usp=drive_link"class="btn-enlace">Ver Proyecto 2D</a>
-                </div>
+    <div class="bottom-hud">
+      <span id="modeLabel">
+        Modo libre · Haz clic en “Entrar al laboratorio”
+      </span>
+      <span class="desktop-hint">
+        W A S D: mover · Ratón: mirar · ESC: liberar cursor
+      </span>
+    </div>
 
+    <section id="welcome" class="modal visible">
+      <div class="modal-card welcome-card">
+        <p class="eyebrow">BIENVENIDO/A</p>
+        <h2>Explora el laboratorio tecnológico</h2>
 
-            </div>
-        </section>
+        <p>
+          Recorre tres estaciones dedicadas a la robótica,
+          el Internet de las Cosas y los sistemas embebidos.
+        </p>
 
-        <section class="unidad-seccion">
-            <h2>Unidad 2: Graficación 2D</h2>
-            <div class="grid-actividades">
-                
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 2.1: Transformaciones</h3>
-                    <p>Implementación de transformaciones lineales (traslación y rotación) aislando la matriz gráfica mediante push() y pop().</p>
-                    <a href="https://editor.p5js.org/251k0047/full/hbjb5GmJv" target="_blank" class="btn-enlace">Ver Proyecto</a>
-                </div>
+        <div class="welcome-actions">
+          <button id="enterBtn" class="button button-primary">
+            Entrar al laboratorio
+          </button>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 2.2: Mini-Proyecto </h3>
-                    <p>Replica de un videojuego clásico aplicando Programación Orientada a Objetos, lógica de colisiones y vectores.</p>
-                    <a href="#" target="_blank" class="btn-enlace">Jugar Ahora</a>
-                </div>
+          <button id="welcomeTourBtn" class="button">
+            Ver recorrido guiado
+          </button>
+        </div>
 
-            </div>
-        </section>
+        <small>
+          En computadora: usa W, A, S y D para desplazarte;
+          mueve el ratón para mirar.
+        </small>
+      </div>
+    </section>
 
-        <section class="unidad-seccion">
-            <h2>Unidad 3: Graficación 3D</h2>
-            <div class="grid-actividades">
+    <section id="infoPanel" class="modal">
+      <div class="modal-card info-card">
+        <button id="closeInfo" class="close-button" aria-label="Cerrar">
+          ×
+        </button>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 3.2: Escena 3D </h3>
-                    <p>Creación de una escena tridimensional con figuras geometricas.</p>
-                    <a href="./Práctica 3.2: Escena 3D/index.html" target="_blank" class="btn-enlace">Ver proyecto</a>
-                </div>
+        <p class="eyebrow">PUNTO DE INTERÉS</p>
+        <h2 id="infoTitle">Información</h2>
+        <p id="infoText"></p>
+        <div id="infoExtra" class="info-extra"></div>
+      </div>
+    </section>
 
-               </div>
-        </section>
+    <section id="helpPanel" class="modal">
+      <div class="modal-card">
+        <button id="closeHelp" class="close-button" aria-label="Cerrar">
+          ×
+        </button>
 
-        </main>
+        <p class="eyebrow">GUÍA DE NAVEGACIÓN</p>
+        <h2>¿Cómo explorar?</h2>
 
+        <ul class="help-list">
+          <li><b>W / A / S / D:</b> desplazarse.</li>
+          <li><b>Ratón:</b> mirar alrededor.</li>
+          <li><b>Clic sobre un objeto:</b> abrir su ficha informativa.</li>
+          <li><b>Estaciones:</b> usar los botones del panel izquierdo.</li>
+          <li><b>Recorrido guiado:</b> visita automática.</li>
+          <li><b>ESC:</b> liberar el cursor.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="identity" class="identity-plaque">
+      <div class="logo-placeholder">
+        LOGO<br>INSTITUCIÓN
+      </div>
+
+      <div class="identity-content">
+        <strong>FICHA TÉCNICA DEL PROYECTO</strong>
+
+        <span>Alumno:
+          <b>[Alexander nic tun]</b>
+        </span>
+
+        <span>Asignatura:
+          <b>[Graficacion]</b>
+        </span>
+
+        <span>Semestre y grupo:
+          <b>[3] · [B]</b>
+        </span>
+
+        <span>Carrera:
+          <b>[Ingenieria en sistemas computacionales]</b>
+        </span>
+
+        <span>Docente:
+          <b>[Paloma gongora sabido]</b>
+        </span>
+      </div>
+
+      <div class="logo-placeholder">
+        LOGO<br>CARRERA
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./script.js"></script>
 </body>
 </html>
