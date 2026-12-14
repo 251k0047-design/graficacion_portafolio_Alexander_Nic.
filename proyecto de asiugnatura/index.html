@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Taller virtual interactivo 3D de IoT, Robótica y Sistemas Embebidos." />
+  <title>Taller Virtual de IoT y Robótica 3D</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ENTORNO VIRTUAL INTERACTIVO 3D</p>
+        <h1>Taller de IoT y Robótica</h1>
+      </div>
+
+      <div class="top-actions">
+        <button id="tourBtn" class="button button-primary">
+          Iniciar recorrido guiado
+        </button>
+        <button id="helpBtn" class="button">Ayuda</button>
+      </div>
+    </header>
+
+    <aside class="station-nav" aria-label="Estaciones">
+      <p class="panel-label">ESTACIONES</p>
+
+      <button class="station-button" data-station="0">
+        <span>01</span> Robótica
+      </button>
+
+      <button class="station-button" data-station="1">
+        <span>02</span> IoT y agricultura
+      </button>
+
+      <button class="station-button" data-station="2">
+        <span>03</span> Sistemas embebidos
+      </button>
+    </aside>
+
+    <div class="bottom-hud">
+      <span id="modeLabel">
+        Modo libre · Haz clic en “Entrar al laboratorio”
+      </span>
+      <span class="desktop-hint">
+        W A S D: mover · Ratón: mirar · ESC: liberar cursor
+      </span>
+    </div>
+
+    <section id="welcome" class="modal visible">
+      <div class="modal-card welcome-card">
+        <p class="eyebrow">BIENVENIDO/A</p>
+        <h2>Explora el laboratorio tecnológico</h2>
+
+        <p>
+          Recorre tres estaciones dedicadas a la robótica,
+          el Internet de las Cosas y los sistemas embebidos.
+        </p>
+
+        <div class="welcome-actions">
+          <button id="enterBtn" class="button button-primary">
+            Entrar al laboratorio
+          </button>
+
+          <button id="welcomeTourBtn" class="button">
+            Ver recorrido guiado
+          </button>
+        </div>
+
+        <small>
+          En computadora: usa W, A, S y D para desplazarte;
+          mueve el ratón para mirar.
+        </small>
+      </div>
+    </section>
+
+    <section id="infoPanel" class="modal">
+      <div class="modal-card info-card">
+        <button id="closeInfo" class="close-button" aria-label="Cerrar">
+          ×
+        </button>
+
+        <p class="eyebrow">PUNTO DE INTERÉS</p>
+        <h2 id="infoTitle">Información</h2>
+        <p id="infoText"></p>
+        <div id="infoExtra" class="info-extra"></div>
+      </div>
+    </section>
+
+    <section id="helpPanel" class="modal">
+      <div class="modal-card">
+        <button id="closeHelp" class="close-button" aria-label="Cerrar">
+          ×
+        </button>
+
+        <p class="eyebrow">GUÍA DE NAVEGACIÓN</p>
+        <h2>¿Cómo explorar?</h2>
+
+        <ul class="help-list">
+          <li><b>W / A / S / D:</b> desplazarse.</li>
+          <li><b>Ratón:</b> mirar alrededor.</li>
+          <li><b>Clic sobre un objeto:</b> abrir su ficha informativa.</li>
+          <li><b>Estaciones:</b> usar los botones del panel izquierdo.</li>
+          <li><b>Recorrido guiado:</b> visita automática.</li>
+          <li><b>ESC:</b> liberar el cursor.</li>
+        </ul>
+      </div>
+    </section>
+
+
+      <div class="identity-content">
+        <strong>FICHA TÉCNICA DEL PROYECTO</strong>
+
+        <span>Alumno:
+          <b>[Alexander nic tun]</b>
+        </span>
+
+        <span>Asignatura:
+          <b>[Graficacion]</b>
+        </span>
+
+        <span>Semestre y grupo:
+          <b>[3] · [B]</b>
+        </span>
+
+        <span>Carrera:
+          <b>[Ingenieria en sistemas computacionales]</b>
+        </span>
+
+        <span>Docente:
+          <b>[Paloma gongora sabido]</b>
+        </span>
+      </div>
+
+      <div class="logo-placeholder">
+        LOGO<br>CARRERA
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
 
